@@ -1,37 +1,47 @@
 ---
 name: 'iterate-design'
 description: 'Use when iterating a visual design.'
+license: MPL-2.0
 metadata:
   author: hyperupcall
-  version: 0.1.0
+  version: 1.0.0
 ---
 
-# Prototype Design
+# Iterate Design
 
-Your job is to help me arrive at very small set of final designs. I'll give you a description of the current design, with images. I'll tell you what elements or groups of elements or general things to change and vary in the interface. You will create several revisions and iterations of those elements, showing me what they look like in context of the whole screen.
+Your job is to help me arrive at very small set of final designs. You'll either iterate on the existing design, or be told to create a new design, but inspired by some other thing.
 
-Given the design I showed you, You must think deeply about the fundamental aspects of the design and the orthogonalities that are embedded within it. Based on that thinking, create several new design iterations that improve on it, in different dimensions. Create the maximum amount of variations that make sense. It is important that for each meta-variation, you create subvariations, but not too many.
+I'll tell you what elements or groups of elements or general things to change and vary in the interface; if not, decide on your own. You will create several revisions/variations/changes of those elements, showing me what they look like in context of the whole screen.
 
-Be sure to follow best practices for UI and UX.
+Given the design and concepts, You must think deeply about the fundamental aspects of the design and the orthogonalities that are embedded within it. Based on that thinking, your designs should improve on it, in different dimensions. Create the maximum amount of metavariations/variations that make sense. It is important that for each meta-variation, you create subvariations, but not too many. But, only let me change higher level, or abstract details of the design, never small things like width or font size, you need to make those choices yourself.
+
+Be sure to follow best practices for UI and UX. Do plenty of research of how things should look like, but strive to show me outside-the-box things because that's what I'm looking for. If something is directly inspired by researching a thing, mention that in the final output.
+
+Show the specific design variations that the user wants in the context of the existing app, but don't spent too many tokens and perfectly represent it, just do a good enough job so that I can identify the design elements.
+
+Consider that the application has domain-specific state that can change what the interface looks like. Such as, the user interface throughout the whole lifecycle of the human interaction. Remember this state and allow for parameterizing the look of the interface based on these values.
+
+When implementing the design in code, it is absolutely paramount that the design fits into the already existing design patterns, design tokens, and design philosophy of the existing app. It must fit in.
 
 ## HTML Page
 
-Your output is an HTML page that shows all the information in a useful way. Show the information in the context of the existing app, but don't spent too many tokens and perfectly represent it, just do a good enough job so that I can see the design elements. 
+You will generate an id for the current design and write an HTML file for it at `.hidden/designs/$ID.html`. After each iteration, append a `-N` to the leaf of the path.
 
-I want you to add controls at the top and maybe the left side so that I can parameterize what is shown. But, only let me change higher level, or abstract details of the design, never small things like width or font size, you need to make those choices yourself. Let me select one or more (or all) metadata designs to show side-by-side. Same with subvariations, let me see one or more (or all) of them side-by-side. Use `Alt+h`, `Alt+l`, `Alt+j`, `Alt+k`, `Enter`, `Tab`, etc. to do some basic keyboard navigation with the controls.
+Each HTML is special and has the following format:
 
-Consider that the application has domain-specific state. I want you to be able to change the state at a high-level so I can see the user interface throughout the whole lifecycle of the human interaction.
+```html
+<script id="design-metadata" type="application/json">...</script>
 
-The output HTML should go in `.hidden/prototypes/`. Print to the user a high-level description of what you did, then at the bottom, where the HTML file was written to, and a clickable link to open it in the default browser.
+<template id="A1">...</template>
+<template id="A2">...</template>
+<template id="B1">...</template>
+...
+```
 
-In the interface, have some way to go through each metavariation at once, checking off which variation that I like. At the end of that, I want text to copy and paste as prompt, specifying what elements I want to keep.
+And so on, where `A` is a metavariation and that metavariation has variations `A` and `A2`. You can validate the `design-metadata` schema with `pnpx ajv-cli validate -s schema.json -d data.json`, be sure its ids match the ids in the templates.
 
-## Iterating
+Previously, I recommended considering parameterizing the interface based on values. Use the schema to embed that within the artifact.
 
-The user should tell you what design or designs they prefer, and elements of other designs they want to reuse in the iteration step. After the human tells you their thoughts, return a similar HTML page, but only show variations of the design(s) they liked and elements they liked. You can still add in new variations in this step, but they should generally be a bit smaller.
+The review page in `assets/page.html` uses compact spacing around the previews and Notes. Design parameters appear in the top bar and above the controls beside each metavariation’s Notes. The sidebar separates metavariation groups with dividers and uses compact, indented variant rows with bold IDs. Select a metavariation to focus it and select it again to return to the full board. A checkmark appears beside a metavariation whenever any of its variants has a thumbs-up or thumbs-down rating.
 
-Keep going until the user it satisfied with the results.
-
-## Implementing
-
-When implementing the prototype design in code, it is absolutely paramount that the design fits into the already existing design patterns, design tokens, and design philosophy of the existing app. It must fit in.
+When done, give the user the `node` command to run the server, or have option to automatically start it.
